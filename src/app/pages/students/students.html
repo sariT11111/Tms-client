@@ -1,0 +1,9 @@
+<h1>Students Component</h1>
+
+<h2>Students List</h2>
+
+<ul>
+  @for (student of students; track student.id) {
+    <li>{{ student.id }} - {{ student.name }}</li>
+  }
+</ul>

@@ -1,9 +1,13 @@
-<h1>Welcome, {{ studentName() }}</h1>
+<div class="dashboard">
 
-<h2>Credits Earned: {{ earnedCredits() }}</h2>
+  <h1>Welcome, {{ studentName() }}</h1>
 
-<h2>Graduation Status: {{ graduationStatus() }}</h2>
+  <p>Credits Earned: {{ earnedCredits() }}</p>
 
-<button (click)="registerForClass()">
-  Register for a Class (+3 credits)
-</button>
+  <p>Graduation Status: {{ graduationStatus() }}</p>
+
+  <button (click)="registerForClass()">
+    Register for a Class (+3 credits)
+  </button>
+
+</div>

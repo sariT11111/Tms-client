@@ -1,13 +1,11 @@
-import {
-  Component,
-  signal,
-  computed
-} from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { Course } from '../../models/course.model';
+import { CourseCardComponent } from '../../ui/course-card/course-card';
 
 @Component({
   selector: 'app-student-dashboard',
   standalone: true,
-  imports: [],
+  imports: [CourseCardComponent],
   templateUrl: './student-dashboard.html',
   styleUrl: './student-dashboard.scss'
 })
@@ -15,17 +13,33 @@ export class StudentDashboard {
 
   studentName = signal('Liya Kebede');
 
-  earnedCredits = signal(45);
+  courses: Course[] = [
+    {
+      id: 1,
+      code: 'CS-101',
+      title: 'Introduction to Programming',
+      maxCapacity: 30,
+      enrollmentCount: 25
+    },
+    {
+      id: 2,
+      code: 'CS-201',
+      title: 'Web Development',
+      maxCapacity: 25,
+      enrollmentCount: 20
+    },
+    {
+      id: 3,
+      code: 'CS-301',
+      title: 'Database Systems',
+      maxCapacity: 20,
+      enrollmentCount: 18
+    }
+  ];
 
-  graduationStatus = computed(() =>
-    this.earnedCredits() >= 120
-      ? 'Eligible for Graduation'
-      : 'In Progress'
-  );
+  lastEnrollment: Course | null = null;
 
-  registerForClass() {
-    this.earnedCredits.update(
-      credits => credits + 3
-    );
+  onEnroll(course: Course) {
+    this.lastEnrollment = course;
   }
 }

@@ -2,12 +2,29 @@
 
   <h1>Welcome, {{ studentName() }}</h1>
 
-  <p>Credits Earned: {{ earnedCredits() }}</p>
+  <h2>Available Courses</h2>
 
-  <p>Graduation Status: {{ graduationStatus() }}</p>
+  @for (course of courses; track course.id) {
 
-  <button (click)="registerForClass()">
-    Register for a Class (+3 credits)
-  </button>
+    <app-course-card
+      [course]="course"
+      (enroll)="onEnroll($event)"
+    />
+
+  } @empty {
+
+    <p>No courses are available right now.</p>
+
+  }
+
+  @if (lastEnrollment) {
+
+    <p>
+      Last enrollment:
+      {{ lastEnrollment.code }} -
+      {{ lastEnrollment.title }}
+    </p>
+
+  }
 
 </div>

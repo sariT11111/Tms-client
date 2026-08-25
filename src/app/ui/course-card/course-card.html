@@ -1,0 +1,20 @@
+<article>
+  <h3>
+    {{ course().code }} - {{ course().title }}
+  </h3>
+
+  <p>
+    Seats:
+    {{ course().enrollmentCount }}
+    /
+    {{ course().maxCapacity }}
+  </p>
+
+  <a [routerLink]="['/courses', course().id]">
+    View Details
+  </a>
+
+  <button (click)="enroll.emit(course())">
+    Enroll
+  </button>
+</article>

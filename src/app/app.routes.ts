@@ -16,6 +16,13 @@ export const routes: Routes = [
   },
 
   {
+    path: 'enrollment',
+    loadComponent: () =>
+      import('./features/enrollment-form/enrollment-form')
+        .then(m => m.EnrollmentFormComponent)
+  },
+
+  {
     path: '',
     redirectTo: 'dashboard',
     pathMatch: 'full'

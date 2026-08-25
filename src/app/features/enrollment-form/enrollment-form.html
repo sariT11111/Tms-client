@@ -1,0 +1,88 @@
+<h1>Course Enrollment</h1>
+
+<form [formGroup]="enrollmentForm" (ngSubmit)="submit()">
+
+  <label>
+    Student ID
+    <input
+      type="text"
+      formControlName="studentId"
+      placeholder="STU-0000"
+    />
+  </label>
+
+  @if (
+    enrollmentForm.controls.studentId.touched &&
+    enrollmentForm.controls.studentId.invalid
+  ) {
+    <p>Student ID must look like STU-0000.</p>
+  }
+
+  <br>
+
+  <label>
+    Course ID
+    <input
+      type="text"
+      formControlName="courseId"
+      placeholder="Course ID"
+    />
+  </label>
+
+  <br>
+
+  <label>
+    Term
+    <input
+      type="text"
+      formControlName="term"
+      placeholder="2026-1"
+    />
+  </label>
+
+  <br>
+
+  <label>
+    Notes
+    <textarea formControlName="notes"></textarea>
+  </label>
+
+  <h2>Backup Courses</h2>
+
+  <div formArrayName="backupCourses">
+
+    @for (control of backupCourses.controls; track $index) {
+
+      <div>
+        <input [formControlName]="$index" />
+
+        <button
+          type="button"
+          (click)="removeBackupCourse($index)"
+        >
+          Remove
+        </button>
+      </div>
+
+    } @empty {
+
+      <p>No backup courses added.</p>
+
+    }
+
+  </div>
+
+  <button
+    type="button"
+    (click)="addBackupCourse()"
+  >
+    Add Backup Course
+  </button>
+
+  <br><br>
+
+  <button type="submit">
+    Submit Enrollment
+  </button>
+
+</form>

@@ -4,8 +4,7 @@
 
   <h2>Available Courses</h2>
 
-  @for (course of courses; track course.id) {
-
+@for (course of courses(); track course.id) {
     <app-course-card
       [course]="course"
       (enroll)="onEnroll($event)"

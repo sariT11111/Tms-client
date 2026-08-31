@@ -4,7 +4,20 @@
 
   <h2>Available Courses</h2>
 
-@for (course of courses(); track course.id) {
+  @if (enrollmentMessage()) {
+    <p>
+      {{ enrollmentMessage() }}
+    </p>
+  }
+
+  @if (enrollmentError()) {
+    <p>
+      {{ enrollmentError() }}
+    </p>
+  }
+
+  @for (course of courses(); track course.id) {
+
     <app-course-card
       [course]="course"
       (enroll)="onEnroll($event)"

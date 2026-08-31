@@ -6,6 +6,10 @@ import {
   Validators
 } from '@angular/forms';
 
+import {
+  EnrollmentService
+} from '../../services/enrollment';
+
 @Component({
   selector: 'app-enrollment-form',
   standalone: true,
@@ -16,13 +20,14 @@ import {
 export class EnrollmentFormComponent {
 
   private fb = inject(FormBuilder);
+  private enrollmentService = inject(EnrollmentService);
 
   enrollmentForm = this.fb.group({
     studentId: [
       '',
       [
         Validators.required,
-        Validators.pattern(/^STU-\d{4}$/)
+        Validators.pattern(/^\d+$/)
       ]
     ],
 
@@ -34,6 +39,10 @@ export class EnrollmentFormComponent {
 
     backupCourses: this.fb.array([])
   });
+
+  submitting = false;
+  successMessage = '';
+  errorMessage = '';
 
   get backupCourses(): FormArray {
     return this.enrollmentForm.get('backupCourses') as FormArray;
@@ -55,6 +64,35 @@ export class EnrollmentFormComponent {
       return;
     }
 
-    console.log('Enrollment submitted:', this.enrollmentForm.value);
+    this.submitting = true;
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    const formValue = this.enrollmentForm.value;
+
+    const request = {
+      studentId: Number(formValue.studentId),
+      courseCode: formValue.courseId!
+    };
+
+    this.enrollmentService.createEnrollment(request).subscribe({
+      next: (response) => {
+        console.log('Enrollment created:', response);
+
+        this.successMessage =
+          `Successfully enrolled in ${response.courseCode} - ${response.courseName}`;
+
+        this.submitting = false;
+      },
+
+      error: (error) => {
+        console.error('Enrollment failed:', error);
+
+        this.errorMessage =
+          error.error?.message ?? 'Enrollment failed. Please try again.';
+
+        this.submitting = false;
+      }
+    });
   }
 }

@@ -1,10 +1,22 @@
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject
+} from '@angular/core';
+
 import {
   FormArray,
   FormBuilder,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+
+import {
+  Subject,
+  exhaustMap
+} from 'rxjs';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import {
   EnrollmentService
@@ -21,6 +33,12 @@ export class EnrollmentFormComponent {
 
   private fb = inject(FormBuilder);
   private enrollmentService = inject(EnrollmentService);
+  private destroyRef = inject(DestroyRef);
+
+  private submitClick$ = new Subject<{
+    studentId: number;
+    courseCode: string;
+  }>();
 
   enrollmentForm = this.fb.group({
     studentId: [
@@ -48,6 +66,41 @@ export class EnrollmentFormComponent {
     return this.enrollmentForm.get('backupCourses') as FormArray;
   }
 
+  constructor() {
+
+    this.submitClick$
+      .pipe(
+        exhaustMap(request =>
+          this.enrollmentService.createEnrollment(request)
+        ),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe({
+
+        next: (response) => {
+
+          console.log('Enrollment created:', response);
+
+          this.successMessage =
+            `Successfully enrolled in ${response.courseCode} - ${response.courseName}`;
+
+          this.submitting = false;
+        },
+
+        error: (error) => {
+
+          console.error('Enrollment failed:', error);
+
+          this.errorMessage =
+            error.error?.message ??
+            'Enrollment failed. Please try again.';
+
+          this.submitting = false;
+        }
+
+      });
+  }
+
   addBackupCourse() {
     this.backupCourses.push(
       this.fb.control('', Validators.required)
@@ -59,8 +112,14 @@ export class EnrollmentFormComponent {
   }
 
   submit() {
+
     if (this.enrollmentForm.invalid) {
       this.enrollmentForm.markAllAsTouched();
+      return;
+    }
+
+    // Ignore clicks while the current request is running.
+    if (this.submitting) {
       return;
     }
 
@@ -75,24 +134,6 @@ export class EnrollmentFormComponent {
       courseCode: formValue.courseId!
     };
 
-    this.enrollmentService.createEnrollment(request).subscribe({
-      next: (response) => {
-        console.log('Enrollment created:', response);
-
-        this.successMessage =
-          `Successfully enrolled in ${response.courseCode} - ${response.courseName}`;
-
-        this.submitting = false;
-      },
-
-      error: (error) => {
-        console.error('Enrollment failed:', error);
-
-        this.errorMessage =
-          error.error?.message ?? 'Enrollment failed. Please try again.';
-
-        this.submitting = false;
-      }
-    });
+    this.submitClick$.next(request);
   }
 }

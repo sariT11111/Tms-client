@@ -1,0 +1,88 @@
+<h1>Instructor Dashboard</h1>
+
+@defer (on viewport; prefetch on idle) {
+  <app-analytics-chart />
+} @placeholder {
+  <p>Analytics chart will appear here.</p>
+} @loading (minimum 500ms) {
+  <p>Loading analytics...</p>
+} @error {
+  <p>Failed to load analytics.</p>
+}
+
+<h2>Enrollments</h2>
+
+<table
+  mat-table
+  [dataSource]="dataSource"
+  matSort
+  class="mat-elevation-z2">
+
+  <!-- Student -->
+  <ng-container matColumnDef="studentName">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+      Student
+    </th>
+
+    <td mat-cell *matCellDef="let enrollment">
+      {{ enrollment.studentName }}
+    </td>
+  </ng-container>
+
+  <!-- Course -->
+  <ng-container matColumnDef="courseName">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+      Course
+    </th>
+
+    <td mat-cell *matCellDef="let enrollment">
+      {{ enrollment.courseName }}
+    </td>
+  </ng-container>
+
+  <!-- Status -->
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+      Status
+    </th>
+
+    <td mat-cell *matCellDef="let enrollment">
+      {{ enrollment.status }}
+    </td>
+  </ng-container>
+
+  <!-- Actions -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>
+      Actions
+    </th>
+
+    <td mat-cell *matCellDef="let enrollment">
+
+      @if (enrollment.status === 'Pending') {
+        <button
+          mat-button
+          (click)="approve(enrollment)">
+          Approve
+        </button>
+      }
+
+    </td>
+  </ng-container>
+
+  <tr
+    mat-header-row
+    *matHeaderRowDef="displayedColumns">
+  </tr>
+
+  <tr
+    mat-row
+    *matRowDef="let row; columns: displayedColumns;">
+  </tr>
+
+</table>
+
+<mat-paginator
+  [pageSizeOptions]="[10, 25, 50]"
+  showFirstLastButtons>
+</mat-paginator>

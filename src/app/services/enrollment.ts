@@ -29,11 +29,15 @@ export class EnrollmentService {
   private apiUrl = 'http://localhost:5000/api/v1/enrollments';
 
   createEnrollment(
-    request: CreateEnrollmentRequest
-  ): Observable<EnrollmentResponse> {
-    return this.http.post<EnrollmentResponse>(
-      this.apiUrl,
-      request
-    );
-  }
+  request: CreateEnrollmentRequest
+): Observable<EnrollmentResponse> {
+  return this.http.post<EnrollmentResponse>(
+    this.apiUrl,
+    request
+  );
+}
+
+getEnrollments(): Observable<EnrollmentResponse[]> {
+  return this.http.get<EnrollmentResponse[]>(this.apiUrl);
+}
 }

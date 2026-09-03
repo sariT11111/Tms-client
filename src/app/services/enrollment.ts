@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface EnrollmentResponse {
   id: number;
@@ -26,13 +27,12 @@ export class EnrollmentService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl =
-    'http://localhost:5000/api/v1';
+  private baseUrl = environment.apiUrl;
 
   // Get all enrollments
   getEnrollments(): Observable<EnrollmentResponse[]> {
     return this.http.get<EnrollmentResponse[]>(
-      `${this.apiUrl}/enrollments`
+      `${this.baseUrl}/enrollments`
     );
   }
 
@@ -42,7 +42,7 @@ export class EnrollmentService {
   ): Observable<EnrollmentResponse> {
 
     return this.http.post<EnrollmentResponse>(
-      `${this.apiUrl}/enrollments`,
+      `${this.baseUrl}/enrollments`,
       request
     );
   }
@@ -53,7 +53,7 @@ export class EnrollmentService {
   ): Observable<{ id: number; status: string }> {
 
     return this.http.post<{ id: number; status: string }>(
-      `${this.apiUrl}/enrollments/${id}/approve`,
+      `${this.baseUrl}/enrollments/${id}/approve`,
       {}
     );
   }

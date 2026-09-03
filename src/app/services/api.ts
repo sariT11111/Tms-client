@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Course } from '../models/course.model';
+import { environment } from '../../environments/environment';
 
 export interface CoursesResponse {
   items: Course[];
@@ -20,7 +21,7 @@ export class ApiService {
 
   private http = inject(HttpClient);
 
-  private baseUrl = 'http://localhost:5000/api/v1';
+  private baseUrl = environment.apiUrl;
 
   getCourses(): Observable<CoursesResponse> {
     return this.http.get<CoursesResponse>(

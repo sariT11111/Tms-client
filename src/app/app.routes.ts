@@ -35,7 +35,12 @@ export const routes: Routes = [
       import('./features/instructor-dashboard/instructor-dashboard')
         .then(m => m.InstructorDashboard)
   },
-
+{
+  path: 'course-management',
+  loadComponent: () =>
+    import('./features/course-management/course-management')
+      .then(m => m.CourseManagement)
+},
   {
     path: '',
     redirectTo: 'login',

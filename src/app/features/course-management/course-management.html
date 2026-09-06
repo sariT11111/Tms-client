@@ -1,0 +1,38 @@
+<div class="course-management">
+
+  <h1>Course Management</h1>
+
+  <p>Manage all courses.</p>
+
+  @for (course of courseStore.entities(); track course.id) {
+
+    <div class="course-card">
+
+      <div>
+        <h2>{{ course.code }}</h2>
+        <p>{{ course.title }}</p>
+
+        <small>
+          Enrollments:
+          {{ course.enrollmentCount }}
+          /
+          {{ course.maxCapacity }}
+        </small>
+      </div>
+
+      <button
+        type="button"
+        (click)="deleteCourse(course.id)"
+      >
+        Delete
+      </button>
+
+    </div>
+
+  } @empty {
+
+    <p>No courses found.</p>
+
+  }
+
+</div>

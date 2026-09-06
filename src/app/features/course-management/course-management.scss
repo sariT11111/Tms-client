@@ -1,0 +1,32 @@
+.course-management {
+  padding: 30px;
+}
+
+.course-list {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.course-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.course-card h2 {
+  margin: 0;
+}
+
+.course-card p {
+  margin: 8px 0;
+}
+
+.course-card button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
